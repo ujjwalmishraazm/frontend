@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { Task } from '@/types/task'
-import toast from 'react-hot-toast'
 
 type Props = {
   onTaskCreated: (task: Task) => void
@@ -26,34 +25,23 @@ export default function TaskForm({ onTaskCreated }: Props) {
     setError('')
 
     try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/tasks`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            title,
-            description,
-            priority,
-            dueDate,
-          }),
-        }
-      )
-      toast.success("Task added successfully");
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/tasks`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, description, priority, dueDate }),
+      })
 
-      if (!res.ok) {
-        throw new Error('Failed to create task')
-      }
+      if (!res.ok) throw new Error('Failed to create task')
 
       const newTask: Task = await res.json()
       onTaskCreated(newTask)
 
-      // reset form
+      // reset
       setTitle('')
       setDescription('')
       setPriority('Low')
       setDueDate('')
-    } catch (err) {
+    } catch {
       setError('Something went wrong')
     } finally {
       setLoading(false)
@@ -61,10 +49,7 @@ export default function TaskForm({ onTaskCreated }: Props) {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="bg-white p-4 rounded-lg shadow space-y-4"
-    >
+    <form onSubmit={handleSubmit} className="bg-white p-4 rounded-lg shadow space-y-4">
       <h2 className="text-xl font-semibold">Add New Task</h2>
 
       {error && <p className="text-red-500 text-sm">{error}</p>}
@@ -87,9 +72,7 @@ export default function TaskForm({ onTaskCreated }: Props) {
       <div className="flex gap-4">
         <select
           value={priority}
-          onChange={(e) =>
-            setPriority(e.target.value as 'Low' | 'Medium' | 'High')
-          }
+          onChange={(e) => setPriority(e.target.value as 'Low' | 'Medium' | 'High')}
           className="border p-2 rounded"
         >
           <option>Low</option>
@@ -109,9 +92,7 @@ export default function TaskForm({ onTaskCreated }: Props) {
         type="submit"
         disabled={!isFormValid || loading}
         className={`w-full py-2 rounded text-white ${
-          !isFormValid || loading
-            ? 'bg-gray-400 cursor-not-allowed'
-            : 'bg-black hover:bg-gray-800'
+          !isFormValid || loading ? 'bg-gray-400 cursor-not-allowed' : 'bg-black hover:bg-gray-800'
         }`}
       >
         {loading ? 'Adding...' : 'Add Task'}
@@ -119,3 +100,4 @@ export default function TaskForm({ onTaskCreated }: Props) {
     </form>
   )
 }
+

@@ -1,9 +1,9 @@
 type Props = {
-  statusFilter: string;
-  setStatusFilter: (v: any) => void;
-  priorityFilter: string;
-  setPriorityFilter: (v: any) => void;
-};
+  statusFilter: 'All' | 'Pending' | 'Completed'
+  setStatusFilter: (value: 'All' | 'Pending' | 'Completed') => void
+  priorityFilter: 'All' | 'Low' | 'Medium' | 'High'
+  setPriorityFilter: (value: 'All' | 'Low' | 'Medium' | 'High') => void
+}
 
 export default function TaskFilters({
   statusFilter,
@@ -12,46 +12,27 @@ export default function TaskFilters({
   setPriorityFilter,
 }: Props) {
   return (
-    <div className="flex flex-col sm:flex-row gap-3 bg-white p-4 rounded-xl border shadow-sm">
-      <FilterGroup
-        label="Status"
-        options={["All", "Pending", "Completed"]}
+    <div className="flex gap-4 my-4">
+      <select
         value={statusFilter}
-        onChange={setStatusFilter}
-      />
+        onChange={(e) => setStatusFilter(e.target.value as any)}
+        className="border p-2 rounded"
+      >
+        <option>All</option>
+        <option>Pending</option>
+        <option>Completed</option>
+      </select>
 
-      <FilterGroup
-        label="Priority"
-        options={["All", "Low", "Medium", "High"]}
+      <select
         value={priorityFilter}
-        onChange={setPriorityFilter}
-      />
+        onChange={(e) => setPriorityFilter(e.target.value as any)}
+        className="border p-2 rounded"
+      >
+        <option>All</option>
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
     </div>
-  );
-}
-
-function FilterGroup({
-  label,
-  options,
-  value,
-  onChange,
-}: any) {
-  return (
-    <div className="flex items-center gap-2">
-      <span className="text-sm text-gray-500">{label}</span>
-      {options.map((opt: string) => (
-        <button
-          key={opt}
-          onClick={() => onChange(opt)}
-          className={`px-3 py-1 text-sm rounded-full border ${
-            value === opt
-              ? "bg-black text-white"
-              : "bg-white hover:bg-gray-100"
-          }`}
-        >
-          {opt}
-        </button>
-      ))}
-    </div>
-  );
+  )
 }
