@@ -57,7 +57,7 @@ export default function TaskCard({ task, isOverdue, onToggle, onDelete }: Props)
 
         <button
           onClick={onDelete}
-          className="text-sm px-3 py-1 border rounded text-red-600 hover:bg-red-50"
+          className="text-sm px-3 py-1 border rounded text-red-500 hover:bg-red-50"
         >
           Delete
         </button>
