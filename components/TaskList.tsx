@@ -8,6 +8,7 @@ import TaskCard from './TaskCard'
 import TaskStats from './TaskStats'
 import TaskFilters from './TaskFilter'
 import TaskForm from './Taskform'
+import toast from 'react-hot-toast'
 
 export default function TaskList() {
   const [tasks, setTasks] = useState<Task[]>([])
@@ -34,8 +35,13 @@ export default function TaskList() {
 
     try {
       await updateTaskStatus(task._id, newStatus)
+      toast.success('Task status updated')
     } catch {
-      alert('Failed to update task')
+     toast.error('Failed to update task status')
+     // revert UI change
+     setTasks((prev) =>
+       prev.map((t) => (t._id === task._id ? { ...t, status: task.status } : t))
+     )
     }
   }
 
@@ -47,6 +53,7 @@ export default function TaskList() {
 
     try {
       await deleteTask(id)
+      toast.success('Task deleted')
     } catch {
       alert('Failed to delete task')
     }
@@ -67,6 +74,7 @@ export default function TaskList() {
   return (
     <div className="max-w-3xl mx-auto space-y-6 p-4">
       <TaskStats total={total} completed={completed} pending={pending} />
+      
       <TaskFilters
         statusFilter={statusFilter}
         setStatusFilter={setStatusFilter}
